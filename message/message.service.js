@@ -1,4 +1,7 @@
 import axios from "axios";
+import { configDotenv } from "dotenv";
+
+configDotenv();
 
 export class MessageService {
   constructor() {
@@ -15,7 +18,7 @@ export class MessageService {
       console.log("New message received:", message);
 
       const response = await axios.post(
-        "https://api.telegram.org/bot8753289047:AAGCPE4xe-5ghiOC1gSrSmXyx0uY68Ledwk/sendMessage",
+        `https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`,
         {
           chat_id: message.chat_id,
           text: "Hello, this is a response from the Telegram bot!",
